@@ -1,0 +1,251 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #f0f2f5;
+  color: #1a1a2e;
+}
+
+.app {
+  display: flex;
+  height: 100vh;
+}
+
+/* ── Sidebar ── */
+.sidebar {
+  width: 220px;
+  min-width: 220px;
+  background: #1a1a2e;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 0;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.15);
+}
+.sidebar-title {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 0 24px 28px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  letter-spacing: 0.5px;
+}
+.sidebar-title span { color: #6c63ff; }
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+  cursor: pointer;
+  color: rgba(255,255,255,0.6);
+  font-size: 15px;
+  font-weight: 500;
+  background: none;
+  border: none;
+  border-left: 3px solid transparent;
+  text-align: left;
+  width: 100%;
+  transition: all 0.2s;
+  margin-top: 4px;
+}
+.nav-item:hover { background: rgba(255,255,255,0.07); color: #fff; }
+.nav-item.active { background: rgba(108,99,255,0.15); color: #fff; border-left-color: #6c63ff; }
+
+/* ── Main ── */
+.main {
+  flex: 1;
+  padding: 32px;
+  overflow-y: auto;
+}
+
+/* ── Page header ── */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.page-title { font-size: 22px; font-weight: 700; }
+.page-subtitle { font-size: 13px; color: #888; margin-top: 2px; }
+
+/* ── Buttons ── */
+.btn {
+  padding: 9px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.btn-primary { background: #6c63ff; color: #fff; }
+.btn-primary:hover { background: #5a52d5; transform: translateY(-1px); }
+.btn-danger { background: #ff4757; color: #fff; }
+.btn-danger:hover { background: #e03e4e; }
+.btn-sm { padding: 5px 12px; font-size: 13px; border-radius: 6px; border: none; cursor: pointer; font-weight: 600; font-family: inherit; }
+.btn-inc { background: #2ed573; color: #fff; }
+.btn-inc:hover { background: #26b85e; }
+.btn-dec { background: #ffa502; color: #fff; }
+.btn-dec:hover { background: #e09400; }
+
+/* ── Card / Table ── */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  overflow: hidden;
+}
+table { width: 100%; border-collapse: collapse; }
+thead tr { background: #f8f9ff; }
+th {
+  padding: 14px 18px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+td {
+  padding: 14px 18px;
+  font-size: 14px;
+  border-top: 1px solid #f0f0f0;
+  vertical-align: middle;
+}
+tr:hover td { background: #fafbff; }
+td.idx { color: #aaa; font-size: 13px; }
+
+/* ── Empty state ── */
+.empty-state {
+  text-align: center;
+  padding: 48px;
+  color: #aaa;
+  font-size: 15px;
+}
+.empty-state svg { margin: 0 auto 12px; opacity: 0.3; display: block; }
+
+/* ── Badge ── */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.badge-green  { background: #e8fff0; color: #2ed573; }
+.badge-orange { background: #fff5e0; color: #ffa502; }
+.badge-red    { background: #ffe8e8; color: #ff4757; }
+.badge-blue   { background: #e8f0ff; color: #6c63ff; }
+.qty-badge    { font-size: 14px; padding: 4px 14px; }
+
+/* ── Stock bar ── */
+.stock-bar {
+  height: 6px;
+  background: #f0f0f0;
+  border-radius: 3px;
+  margin-top: 5px;
+  min-width: 80px;
+}
+.stock-fill { height: 100%; border-radius: 3px; transition: width 0.3s; }
+
+/* ── Qty control ── */
+.qty-control { display: flex; align-items: center; gap: 8px; }
+.qty-val { min-width: 32px; text-align: center; font-weight: 700; font-size: 15px; }
+
+/* ── Avatar ── */
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+.avatar-sm { width: 28px; height: 28px; font-size: 11px; }
+.name-cell { display: flex; align-items: center; }
+
+/* ── Stats ── */
+.stats-row { display: flex; gap: 16px; margin-bottom: 24px; }
+.stat-card {
+  flex: 1;
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+.stat-val   { font-size: 28px; font-weight: 800; }
+.stat-label { font-size: 13px; color: #888; margin-top: 4px; }
+
+/* ── Info bar ── */
+.info-bar {
+  background: #f8f9ff;
+  border: 1px solid #e8ecff;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #6c63ff;
+  margin-bottom: 16px;
+}
+
+/* ── Modal ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.modal {
+  background: #fff;
+  border-radius: 16px;
+  padding: 32px;
+  width: 400px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  animation: pop 0.2s ease;
+}
+@keyframes pop {
+  from { transform: scale(0.92); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+.modal h2 { font-size: 18px; margin-bottom: 20px; }
+
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; font-size: 13px; font-weight: 600; color: #555; margin-bottom: 6px; }
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  font-family: inherit;
+}
+.form-group input:focus,
+.form-group select:focus { border-color: #6c63ff; }
+
+.modal-footer { display: flex; gap: 10px; justify-content: flex-end; margin-top: 24px; }
+.btn-cancel {
+  background: #f0f0f0;
+  color: #555;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn-cancel:hover { background: #e0e0e0; }
