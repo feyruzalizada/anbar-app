@@ -14,6 +14,8 @@ export default function Ownership({ store }) {
     const pid = parseInt(form.productId);
     const qty = parseInt(form.quantity);
     if (!cid || !pid || !qty || qty < 1) return;
+    const avail = getAvailable(pid);
+    if (qty > avail) { alert(`Yalnız ${avail} ədəd mövcuddur!`); return; }
     addOwnership(cid, pid, qty);
     setForm({ customerId: '', productId: '', quantity: '' });
     setShowAdd(false);
@@ -112,10 +114,13 @@ export default function Ownership({ store }) {
             <label>Məhsul</label>
             <select value={form.productId} onChange={e => setForm(f => ({ ...f, productId: e.target.value }))}>
               {state.products.map(p => (
-                <option key={p.id} value={p.id}>{p.name}</option>
+                <option key={p.id} value={p.id}>{p.name} (mövcud: {getAvailable(p.id)})</option>
               ))}
             </select>
           </div>
+          {selectedProductAvail !== null && (
+            <div className="info-bar">Mövcud stok: {selectedProductAvail}</div>
+          )}
           <div className="form-group">
             <label>Miqdar</label>
             <input
