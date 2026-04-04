@@ -47,7 +47,7 @@ export default function Ownership({ store }) {
       <div className="card">
         <table>
           <thead>
-            <tr><th>Müştəri</th><th>Məhsul</th><th>Miqdar</th><th>Əməliyyat</th></tr>
+            <tr><th>Müştəri</th><th>Məhsul</th><th>Miqdar</th><th>Miqdar Dəyiş</th><th>Əməliyyat</th></tr>
           </thead>
           <tbody>
             {state.ownership.map(o => {
@@ -65,7 +65,14 @@ export default function Ownership({ store }) {
                     </div>
                   </td>
                   <td><strong>{p.name}</strong></td>
-                  <td><span className="badge badge-blue">{o.quantity}</span></td>
+                  <td><span className="badge badge-blue qty-badge">{o.quantity}</span></td>
+                  <td>
+                    <div className="qty-control">
+                      <button className="btn btn-sm btn-dec" onClick={() => changeOwnership(o.id, -1)}>−</button>
+                      <span className="qty-val">{o.quantity}</span>
+                      <button className="btn btn-sm btn-inc" onClick={() => changeOwnership(o.id, 1)}>+</button>
+                    </div>
+                  </td>
                   <td>
                     <button className="btn btn-danger btn-sm" onClick={() => setConfirmId(o.id)}>Sil</button>
                   </td>
