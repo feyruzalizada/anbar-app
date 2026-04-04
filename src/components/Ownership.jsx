@@ -19,6 +19,8 @@ export default function Ownership({ store }) {
     setShowAdd(false);
   };
 
+  const totalQty = state.ownership.reduce((s, o) => s + o.quantity, 0);
+
   const openAdd = () => {
     if (!state.customers.length || !state.products.length) {
       alert('Əvvəlcə ən azı bir müştəri və bir məhsul əlavə edin!');
@@ -42,6 +44,13 @@ export default function Ownership({ store }) {
         <button className="btn btn-primary" onClick={openAdd}>
           <PlusIcon /> Sahiblik Əlavə Et
         </button>
+      </div>
+
+      <div className="stats-row">
+        <StatCard value={state.ownership.length} label="Sahiblik qeydi" />
+        <StatCard value={totalQty} label="Ümumi miqdar" />
+        <StatCard value={state.customers.length} label="Müştəri" />
+        <StatCard value={state.products.length} label="Məhsul növü" />
       </div>
 
       <div className="card">
@@ -138,6 +147,15 @@ function PlusIcon() {
     <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24">
       <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
     </svg>
+  );
+}
+
+function StatCard({ value, label }) {
+  return (
+    <div className="stat-card">
+      <div className="stat-val">{value}</div>
+      <div className="stat-label">{label}</div>
+    </div>
   );
 }
 
