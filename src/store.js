@@ -59,8 +59,31 @@ export function useStore() {
     return p.stock - used;
   };
 
+  const addOwnership = (customerId, productId, quantity) => {
+    update(s => {
+      s.ownership.push({ id: s.nextId++, customerId, productId, quantity });
+      return s;
+    });
+  };
+
+  const deleteOwnership = (id) => {
+    update(s => {
+      s.ownership = s.ownership.filter(o => o.id !== id);
+      return s;
+    });
+  };
+
+  const changeOwnership = (id, delta) => {
+    update(s => {
+      const o = s.ownership.find(x => x.id === id);
+      if (!o) return s;
+      o.quantity = Math.max(0, o.quantity + delta);
+      return s;
+    });
+  };
+
   const avatarColor = (id) => COLORS[id % COLORS.length];
   const initials = (name, surname) => ((name[0] || '') + (surname[0] || '')).toUpperCase();
 
-  return { state, addCustomer, deleteCustomer, addProduct, deleteProduct, changeStock, getAvailable, avatarColor, initials };
+  return { state, addCustomer, deleteCustomer, addProduct, deleteProduct, changeStock, getAvailable, addOwnership, deleteOwnership, changeOwnership, avatarColor, initials };
 }
